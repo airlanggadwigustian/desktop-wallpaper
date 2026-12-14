@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pegboard Wallpaper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="pegboard">
+  <div class="board" id="board">
+
+    <!-- Dekorasi (tidak bisa diklik) -->
+    <div class="shelf" aria-hidden="true">
+      <span class="sticker" style="left:6%">🪴</span>
+      <span class="sticker" style="left:14%">🧸</span>
+      <span class="sticker" style="left:21%">🐧</span>
+      <span class="sticker" style="left:78%">📚</span>
+      <span class="sticker" style="left:86%">☕</span>
+      <span class="sticker" style="left:92%">🌵</span>
+    </div>
+    <span class="deco" style="left:44%;top:84%" aria-hidden="true">🌼</span>
+    <span class="deco" style="left:96%;top:44%" aria-hidden="true">⭐</span>
+    <span class="deco" style="left:2%;top:90%" aria-hidden="true">🌷</span>
+
+    <!-- Jam -->
+    <section class="widget clock" id="w-clock" style="left:4%;top:7%">
+      <div class="handle tape"></div>
+      <div class="clock-time" id="clock-time">00:00</div>
+      <div class="clock-sec" id="clock-sec">00</div>
+      <div class="clock-date" id="clock-date"></div>
+    </section>
+
+    <!-- Kalender -->
+    <section class="widget calendar" id="w-calendar" style="left:4%;top:33%">
+      <header class="handle">
+        <button class="icon-btn" id="cal-prev" title="Previous month">‹</button>
+        <h2 id="cal-title"></h2>
+        <button class="icon-btn" id="cal-next" title="Next month">›</button>
+      </header>
+      <div class="cal-grid cal-head" id="cal-head"></div>
+      <div class="cal-grid" id="cal-days"></div>
+      <button class="link-btn" id="cal-today">Today</button>
+    </section>
+
+    <!-- To-do -->
+    <section class="widget todo" id="w-todo" style="left:27%;top:7%">
+      <header class="handle">
+        <h2>today's to-do ✏️</h2>
+        <span class="todo-date" id="todo-date"></span>
+      </header>
+      <form id="todo-form" autocomplete="off">
+        <input id="todo-input" type="text" placeholder="Add a task, then press Enter…" maxlength="200" />
+      </form>
+      <ul class="todo-list" id="todo-list"></ul>
+      <div class="todo-foot" id="todo-foot"></div>
+    </section>
+
+    <!-- Sticky notes -->
+    <section class="widget notes" id="w-notes" style="left:52%;top:7%">
+      <header class="handle">
+        <h2>notes 📌</h2>
+        <button class="pill-btn" id="note-add">+ note</button>
+      </header>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+
+    <!-- Bingkai foto -->
+    <section class="widget photos" id="w-photos" style="left:52%;top:56%">
+      <div class="handle tape"></div>
+      <div class="photos-row" id="photos-row"></div>
+    </section>
+  </div>
+
+
+  <input type="file" id="photo-input" accept="image/*" hidden />
+  <script src="main.js"></script>
+</body>
+</html>

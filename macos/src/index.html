@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac Style Wallpaper</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="macos.css" />
+</head>
+<body class="theme-macos" data-theme="macos">
+  <div class="board" id="board">
+    <!-- Menu bar -->
+    <nav class="menubar" aria-label="Menu bar">
+      <div class="mb-left">
+        <span class="mb-logo">◐</span>
+        <b>Desktop</b>
+      </div>
+      <div class="mb-right">
+        <span id="mb-battery" hidden></span>
+        <span id="mb-clock"></span>
+      </div>
+    </nav>
+
+
+    <!-- Jam -->
+    <section class="widget clock" id="w-clock" style="left:3%;top:7%">
+      <svg class="analog handle" id="analog" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" class="face" />
+        <g id="ticks"></g>
+        <line id="hand-h" class="hand-h" x1="50" y1="50" x2="50" y2="27" />
+        <line id="hand-m" class="hand-m" x1="50" y1="50" x2="50" y2="14" />
+        <line id="hand-s" class="hand-s" x1="50" y1="58" x2="50" y2="10" />
+        <circle cx="50" cy="50" r="2.6" class="pin" />
+      </svg>
+      <div class="clock-time" id="clock-time">00:00</div>
+      <div class="clock-sec" id="clock-sec">00</div>
+      <div class="clock-date" id="clock-date"></div>
+    </section>
+
+    <!-- Kalender -->
+    <section class="widget calendar" id="w-calendar" style="left:3%;top:30%">
+      <header class="handle">
+        <button class="icon-btn" id="cal-prev" title="Previous month">‹</button>
+        <h2 id="cal-title"></h2>
+        <button class="icon-btn" id="cal-next" title="Next month">›</button>
+      </header>
+      <div class="cal-grid cal-head" id="cal-head"></div>
+      <div class="cal-grid" id="cal-days"></div>
+      <button class="link-btn" id="cal-today">Today</button>
+    </section>
+
+    <!-- To-do -->
+    <section class="widget todo" id="w-todo" style="left:26.5%;top:7%">
+      <header class="handle">
+        <h2>today's to-do ✏️</h2>
+        <span class="todo-date" id="todo-date"></span>
+      </header>
+      <form id="todo-form" autocomplete="off">
+        <input id="todo-input" type="text" placeholder="Add a task, then press Enter…" maxlength="200" />
+      </form>
+      <ul class="todo-list" id="todo-list"></ul>
+      <div class="todo-foot" id="todo-foot"></div>
+    </section>
+
+    <!-- Sticky notes -->
+    <section class="widget notes" id="w-notes" style="left:51%;top:7%">
+      <header class="handle">
+        <h2>notes 📌</h2>
+        <button class="pill-btn" id="note-add">+ note</button>
+      </header>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+
+    <!-- Bingkai foto -->
+    <section class="widget photos" id="w-photos" style="left:51%;top:52%">
+      <div class="photos-row handle" id="photos-row"></div>
+    </section>
+    <!-- Dock -->
+    <div class="dock-wrap">
+      <div class="dock" id="dock"></div>
+    </div>
+  </div>
+
+  <!-- Form tambah aplikasi ke dock -->
+  <dialog class="dock-dialog" id="dock-dialog">
+    <form method="dialog" id="dock-form">
+      <h3>Add to Dock</h3>
+      <label>Name <input name="name" required maxlength="30" placeholder="Spotify" /></label>
+      <label>Icon (emoji) <input name="icon" maxlength="4" placeholder="🎵" /></label>
+      <label>Opens <input name="target" required placeholder="C:\Program Files\...\app.exe  or  https://..." /></label>
+      <p class="hint">An .exe path, a folder, a website link, or <code>ms-settings:</code>.
+        You can use %LOCALAPPDATA% / %USERPROFILE%.</p>
+      <div class="dlg-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="ok" class="primary">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="photo-input" accept="image/*" hidden />
+  <script src="main.js"></script>
+</body>
+</html>

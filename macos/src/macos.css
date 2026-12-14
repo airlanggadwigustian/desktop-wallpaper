@@ -1,0 +1,277 @@
+/* ==========================================================
+   Style macOS: menu bar, dock, dan widget kaca (glass)
+   Semua aturan hanya aktif saat <body class="theme-macos">
+   ========================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+.theme-macos {
+  --glass: rgba(255, 255, 255, 0.16);
+  --glass-strong: rgba(255, 255, 255, 0.24);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --text: #fff;
+  --text-dim: rgba(255, 255, 255, 0.68);
+  --blue: #0a84ff;
+  --red: #ff453a;
+  --green-mac: #30d158;
+  --orange: #ff9f0a;
+  font-family: "Inter", "Segoe UI Variable", "Segoe UI", sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Wallpaper gradasi ala macOS ---------- */
+.theme-macos .board {
+  background-color: #1b1f4a;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 18% 78%, rgba(255, 120, 90, 0.85), transparent 70%),
+    radial-gradient(ellipse 50% 55% at 82% 22%, rgba(120, 90, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 70% 85%, rgba(40, 170, 255, 0.75), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 30% 18%, rgba(255, 80, 170, 0.6), transparent 70%),
+    linear-gradient(160deg, #2b2f7a 0%, #4b2a86 45%, #10345f 100%);
+  background-size: 100% 100%;
+}
+
+/* Sembunyikan elemen style pegboard */
+.theme-macos .shelf,
+.theme-macos .deco,
+.theme-macos .tape,
+.theme-macos .theme-btn { display: none; }
+
+/* ---------- Menu bar ---------- */
+.theme-macos .menubar {
+  display: flex;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 28px;
+  padding: 0 14px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  background: rgba(20, 20, 40, 0.28);
+  backdrop-filter: blur(24px) saturate(1.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+.mb-left, .mb-right { display: flex; align-items: center; gap: 18px; }
+.mb-logo { font-size: 15px; }
+.mb-item {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+.mb-item:hover { background: rgba(255, 255, 255, 0.2); }
+#mb-clock { font-variant-numeric: tabular-nums; }
+
+/* ---------- Widget kaca ---------- */
+.theme-macos .widget {
+  background: var(--glass);
+  backdrop-filter: blur(30px) saturate(1.7);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+.theme-macos .widget.dragging { transform: scale(1.01); }
+.theme-macos .widget h2 {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.theme-macos .icon-btn { background: var(--glass-strong); color: #fff; }
+.theme-macos .icon-btn:hover { background: rgba(255, 255, 255, 0.4); }
+.theme-macos .pill-btn { background: var(--glass-strong); color: #fff; }
+.theme-macos .pill-btn:hover { background: rgba(255, 255, 255, 0.36); }
+.theme-macos .link-btn { color: #fff; opacity: 0.85; }
+
+/* Jam: analog + digital */
+.theme-macos .clock {
+  width: 300px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 18px;
+  align-items: center;
+  text-align: left;
+}
+.theme-macos .analog { display: block; grid-row: 1 / 3; width: 112px; height: 112px; cursor: grab; }
+.analog .face { fill: rgba(255, 255, 255, 0.92); }
+.analog .tick { stroke: #1d1d1f; stroke-linecap: round; }
+.analog .num { fill: #1d1d1f; font: 600 9px "Inter", sans-serif; text-anchor: middle; dominant-baseline: central; }
+.analog .hand-h { stroke: #1d1d1f; stroke-width: 3.4; stroke-linecap: round; }
+.analog .hand-m { stroke: #1d1d1f; stroke-width: 2.4; stroke-linecap: round; }
+.analog .hand-s { stroke: var(--orange); stroke-width: 1.1; stroke-linecap: round; }
+.analog .pin { fill: var(--orange); }
+.theme-macos .clock-time { font-size: 40px; font-weight: 300; letter-spacing: 0; align-self: end; }
+.theme-macos .clock-sec { display: none; }
+.theme-macos .clock-date {
+  grid-column: 2;
+  align-self: start;
+  margin: 2px 0 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* Kalender */
+.theme-macos .calendar h2 { text-transform: capitalize; color: #ff8a80; }
+.theme-macos .cal-head { color: var(--text-dim); }
+.theme-macos .cal-head span:first-child { color: var(--text-dim); }
+.theme-macos .cal-day { color: #fff; border-radius: 50%; width: 32px; justify-self: center; }
+.theme-macos .cal-day:hover { background: rgba(255, 255, 255, 0.18); }
+.theme-macos .cal-day.other { color: rgba(255, 255, 255, 0.32); }
+.theme-macos .cal-day.sun { color: rgba(255, 255, 255, 0.75); }
+.theme-macos .cal-day.today { background: var(--red); color: #fff; }
+.theme-macos .cal-day.selected:not(.today) { outline: 0; background: rgba(255, 255, 255, 0.3); }
+.theme-macos .cal-day.has-todo::after { background: #fff; }
+
+/* To-do (gaya Reminders) */
+.theme-macos .todo h2 { color: #fff; }
+.theme-macos .todo-date { color: var(--text-dim); }
+.theme-macos #todo-input {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 10px;
+}
+.theme-macos #todo-input::placeholder { color: var(--text-dim); }
+.theme-macos #todo-input:focus { border-color: rgba(255, 255, 255, 0.5); }
+.theme-macos .todo-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.theme-macos .todo-list input[type="checkbox"] {
+  border-radius: 50%;
+  border: 1.6px solid rgba(255, 255, 255, 0.6);
+}
+.theme-macos .todo-list input[type="checkbox"]:checked { background: var(--blue); border-color: var(--blue); }
+.theme-macos .todo-list li.done .todo-text { color: var(--text-dim); }
+.theme-macos .todo-empty, .theme-macos .notes-empty { color: var(--text-dim); }
+.theme-macos .todo-foot { color: var(--text-dim); }
+.theme-macos .del-btn { color: rgba(255, 255, 255, 0.6); }
+.theme-macos .del-btn:hover { color: #fff; }
+
+/* Catatan (gaya Notes) */
+.theme-macos .note {
+  border-radius: 14px;
+  transform: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 22px solid #f5c84c;
+}
+.theme-macos .note.c-pink { border-top-color: #ff7aa2; }
+.theme-macos .note.c-blue { border-top-color: #5ac8fa; }
+.theme-macos .note.c-green { border-top-color: #4cd964; }
+.theme-macos .note.c-purple { border-top-color: #bf8cff; }
+.theme-macos .note textarea { font-family: inherit; color: #1d1d1f; }
+.theme-macos .note textarea::placeholder { color: #999; }
+.theme-macos .note .del-btn { color: #999; }
+
+/* Foto (gaya widget Photos) */
+.theme-macos .photos { padding: 16px; }
+.theme-macos .photos-row { gap: 12px; }
+.theme-macos .frame {
+  transform: none;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  width: 140px;
+}
+.theme-macos .frame-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-dim);
+}
+.theme-macos .frame-caption { font-family: inherit; color: #fff; font-size: 12px; }
+.theme-macos .frame-caption::placeholder { color: var(--text-dim); }
+
+/* ---------- Dock ---------- */
+.theme-macos .dock-wrap {
+  display: flex;
+  position: absolute;
+  left: 0; right: 0; bottom: 8px;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 90;
+}
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(30px) saturate(1.8);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+}
+.dock-item {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  padding: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--c1, #6e7bff), var(--c2, #3a46c8));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  transform-origin: bottom center;
+  transition: transform 0.15s ease, margin 0.15s ease;
+}
+.dock-item:hover { transform: scale(1.32) translateY(-6px); margin: 0 8px; }
+.dock-item:hover + .dock-item,
+.dock-item:has(+ .dock-item:hover) { transform: scale(1.14) translateY(-2px); margin: 0 3px; }
+.dock-item .tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(30, 30, 40, 0.75);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.dock-item:hover .tip { opacity: 1; }
+.dock-item.launched::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+.dock-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: rgba(255, 255, 255, 0.3); }
+.dock-add { --c1: rgba(255, 255, 255, 0.25); --c2: rgba(255, 255, 255, 0.12); font-size: 26px; font-weight: 300; }
+
+/* Animasi lompat saat ikon dock diklik */
+@keyframes dock-bounce {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 0 -18px; }
+  55% { translate: 0 0; }
+  75% { translate: 0 -7px; }
+}
+.dock-item.bounce { animation: dock-bounce 0.7s ease; }
+
+/* Dialog dock ikut gelap di style macOS */
+.theme-macos .dock-dialog { background: rgba(40, 40, 52, 0.92); color: #fff; backdrop-filter: blur(30px); }
+.theme-macos .dock-dialog label { color: rgba(255, 255, 255, 0.75); }
+.theme-macos .dock-dialog input { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+.theme-macos .dlg-actions button:not(.primary) { background: rgba(255, 255, 255, 0.14); color: #fff; }

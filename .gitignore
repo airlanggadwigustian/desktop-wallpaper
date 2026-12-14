@@ -1,0 +1,18 @@
+# Rust / Tauri build output
+target/
+gen/
+.build-tauri-cli/
+
+# Local logs & backups (contain machine-specific info)
+setup-log*.txt
+backup-data-*.json
+
+# Legacy single-app version (superseded by pegboard/ and macos/)
+/src/
+/src-tauri/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
